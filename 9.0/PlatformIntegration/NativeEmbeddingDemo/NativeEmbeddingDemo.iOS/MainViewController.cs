@@ -1,4 +1,5 @@
 ﻿using Microsoft.Maui.Controls.Embedding;
+using Microsoft.Maui.Platform;
 
 namespace NativeEmbeddingDemo.iOS;
 
@@ -49,10 +50,20 @@ public class MainViewController : UIViewController
         });
 
         // Create UIKit button
-        var uiButton = new UIButton(UIButtonType.System);
-        uiButton.SetTitle("UIKit button above .NET MAUI controls", UIControlState.Normal);
-        uiButton.TouchUpInside += OnUIButtonClicked;
-        stackView.AddArrangedSubview(uiButton);
+        var draggableListButton = new UIButton(UIButtonType.System);
+        draggableListButton.SetTitle("Show Draggable List", UIControlState.Normal);
+        draggableListButton.TouchUpInside += OnDraggableListButtonClicked;
+        stackView.AddArrangedSubview(draggableListButton);
+
+        var tabbedPageButton = new UIButton(UIButtonType.System);
+        tabbedPageButton.SetTitle("Show Tabbed Page", UIControlState.Normal);
+        tabbedPageButton.TouchUpInside += OnTabbedPageButtonClicked;
+        stackView.AddArrangedSubview(tabbedPageButton);
+
+        var flyoutPageButton = new UIButton(UIButtonType.System);
+        flyoutPageButton.SetTitle("Show Flyout Page", UIControlState.Normal);
+        flyoutPageButton.TouchUpInside += OnFlyoutPageButtonClicked;
+        stackView.AddArrangedSubview(flyoutPageButton);
 
         //// App context
         //// Ensure .NET MAUI app is built before creating .NET MAUI views
@@ -123,15 +134,34 @@ public class MainViewController : UIViewController
         }
     }
 
-    async void OnUIButtonClicked(object? sender, EventArgs e)
+    void OnDraggableListButtonClicked(object? sender, EventArgs e)
     {
-        if (_mauiView?.DotNetBot is not Image bot)
-            return;
+        var page = new NativeEmbeddingDemo.Pages.DraggableListViewPage();
+        var handler = page.ToHandler(WindowContext);
+        if (handler?.ViewController != null && NavigationController != null)
+        {
+            NavigationController.PushViewController(handler.ViewController, true);
+        }
+    }
 
-        await bot.RotateTo(360, 1000);
-        bot.Rotation = 0;
+    void OnTabbedPageButtonClicked(object? sender, EventArgs e)
+    {
+        var tabbedPage = new NativeEmbeddingDemo.Pages.TabbedRootPage();
+        var handler = tabbedPage.ToHandler(WindowContext);
+        if (handler?.ViewController != null && NavigationController != null)
+        {
+            NavigationController.PushViewController(handler.ViewController, true);
+        }
+    }
 
-        bot.HeightRequest = 90;
+    void OnFlyoutPageButtonClicked(object? sender, EventArgs e)
+    {
+        var flyoutPage = new NativeEmbeddingDemo.Pages.FlyoutRootPage();
+        var handler = flyoutPage.ToHandler(WindowContext);
+        if (handler?.ViewController != null && NavigationController != null)
+        {
+            NavigationController.PushViewController(handler.ViewController, true);
+        }
     }
 
     // UIStackView uses IntrinsicContentSize instead of SizeThatFits so

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sflistview="clr-namespace:Syncfusion.Maui.ListView;assembly=Syncfusion.Maui.ListView"
+             x:Class="NativeEmbeddingDemo.Pages.DraggableListViewPage"
+             Title="Draggable List">
+    <Grid>
+        <sflistview:SfListView x:Name="listView"
+                              AllowDragging="True"
+                              ItemSize="60">
+        </sflistview:SfListView>
+    </Grid>
+</ContentPage>
